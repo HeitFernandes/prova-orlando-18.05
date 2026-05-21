@@ -4,6 +4,9 @@ from django.contrib.auth.models import User
 from django.core.exceptions import ValidationError
 from django.forms import ModelForm
 
+from core.models import LinkModel
+
+
 class LoginForm(ModelForm):
     class Meta:
         model = User
@@ -13,10 +16,14 @@ class LoginForm(ModelForm):
             'password': 'Senha:',
         }
         widgets = {
-            'email': forms.EmailInput(attrs={'class': 'form-control',
-                                             'placeholder':'Digite seu e-mail institucional'}),
-            'password': forms.PasswordInput(attrs={'class': 'form-control',
-                                                   'placeholder':'Digite sua senha'}),
+            'email': forms.EmailInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'Digite seu e-mail institucional'
+            }),
+            'password': forms.PasswordInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'Digite sua senha'
+            }),
         }
         error_messages = {
             'email': {
@@ -46,3 +53,38 @@ class LoginForm(ModelForm):
                 raise ValidationError("Senha incorreta para o e-mail informado.")
 
             self.user = user
+
+
+class LinkForm(ModelForm):
+    class Meta:
+        model = LinkModel
+        fields = ('titulo', 'link', 'observacao')
+        labels = {
+            'titulo': 'Título:',
+            'link': 'Link:',
+            'observacao': 'Observação:',
+        }
+        widgets = {
+            'titulo': forms.TextInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'Digite o título do link'
+            }),
+            'link': forms.URLInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'https://exemplo.com'
+            }),
+            'observacao': forms.Textarea(attrs={
+                'class': 'form-control',
+                'placeholder': 'Digite uma observação',
+                'rows': 3
+            }),
+        }
+        error_messages = {
+            'titulo': {
+                'required': 'Informe o título.',
+            },
+            'link': {
+                'required': 'Informe o link.',
+                'invalid': 'Informe uma URL válida.',
+            },
+        }
