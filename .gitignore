@@ -3,6 +3,7 @@ venv/
 __pycache__/
 *.pyc
 db.sqlite3
+links.sqlite3
 htmlcov/
 .coverage
 .DS_Store
